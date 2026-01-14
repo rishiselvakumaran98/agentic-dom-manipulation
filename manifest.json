@@ -1,0 +1,36 @@
+{
+    "manifest_version": 3,
+    "name": "Voyager Agent Control Panel",
+    "version": "1.0.0",
+    "description": "Intelligent Agent Control Panel for Voyager Data Visualization - Wizard of Oz Agentic UI Techniques",
+    "permissions": [
+        "activeTab",
+        "scripting",
+        "storage"
+    ],
+    "host_permissions": [
+        "https://vega.github.io/*",
+        "*://*/*"
+    ],
+    "content_scripts": [
+        {
+            "matches": [
+                "https://vega.github.io/voyager/*",
+                "https://vega.github.io/voyager2/*",
+                "*://*/*"
+            ],
+            "js": [
+                "content.js"
+            ],
+            "css": [
+                "styles.css"
+            ],
+            "run_at": "document_idle"
+        }
+    ],
+    "icons": {
+        "16": "icons/icon16.png",
+        "48": "icons/icon48.png",
+        "128": "icons/icon128.png"
+    }
+}

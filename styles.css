@@ -1,0 +1,799 @@
+/**
+ * Voyager Agent Control Panel - Styles
+ * Provides styling for the "Wizard of Oz" sidebar and all agentic UI effects
+ */
+
+/* =============================================================================
+   CSS CUSTOM PROPERTIES (DESIGN TOKENS)
+   ============================================================================= */
+
+:root {
+    --agent-primary: #4285F4;
+    --agent-primary-hover: #3367D6;
+    --agent-secondary: #5F6368;
+    --agent-success: #34A853;
+    --agent-warning: #FBBC05;
+    --agent-danger: #EA4335;
+    --agent-bg: #FFFFFF;
+    --agent-bg-dark: #202124;
+    --agent-surface: #F8F9FA;
+    --agent-border: #DADCE0;
+    --agent-text: #202124;
+    --agent-text-secondary: #5F6368;
+    --agent-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    --agent-shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.2);
+    --agent-radius: 12px;
+    --agent-radius-sm: 8px;
+    --agent-transition: 0.2s ease;
+    --agent-transition-slow: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* =============================================================================
+   MODULE A: CONTROL PANEL SIDEBAR
+   ============================================================================= */
+
+.agent-control-panel {
+    position: fixed;
+    right: 20px;
+    top: 100px;
+    width: 280px;
+    background: var(--agent-bg);
+    border-radius: var(--agent-radius);
+    box-shadow: var(--agent-shadow-lg);
+    z-index: 999999;
+    font-family: 'Google Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    font-size: 13px;
+    color: var(--agent-text);
+    overflow: hidden;
+    border: 1px solid var(--agent-border);
+    transition: all var(--agent-transition);
+}
+
+.agent-control-panel.agent-panel-minimized {
+    width: 180px;
+}
+
+.agent-control-panel.agent-panel-minimized .agent-panel-content {
+    display: none;
+}
+
+/* Panel Header */
+.agent-panel-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 14px;
+    background: linear-gradient(135deg, var(--agent-primary), #6C5CE7);
+    color: white;
+    font-weight: 600;
+    user-select: none;
+}
+
+.agent-panel-icon {
+    font-size: 18px;
+}
+
+.agent-panel-title {
+    flex: 1;
+    font-size: 14px;
+    letter-spacing: 0.3px;
+}
+
+.agent-panel-minimize {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background var(--agent-transition);
+}
+
+.agent-panel-minimize:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* Panel Content */
+.agent-panel-content {
+    padding: 8px;
+    max-height: 70vh;
+    overflow-y: auto;
+}
+
+.agent-panel-content::-webkit-scrollbar {
+    width: 6px;
+}
+
+.agent-panel-content::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.agent-panel-content::-webkit-scrollbar-thumb {
+    background: var(--agent-border);
+    border-radius: 3px;
+}
+
+/* Sections */
+.agent-section {
+    background: var(--agent-surface);
+    border-radius: var(--agent-radius-sm);
+    padding: 12px;
+    margin-bottom: 8px;
+}
+
+.agent-section:last-child {
+    margin-bottom: 0;
+}
+
+.agent-section-title {
+    font-weight: 600;
+    font-size: 13px;
+    margin-bottom: 4px;
+    color: var(--agent-text);
+}
+
+.agent-section-desc {
+    font-size: 11px;
+    color: var(--agent-text-secondary);
+    margin-bottom: 10px;
+    line-height: 1.4;
+}
+
+/* Button Group */
+.agent-btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+/* Buttons */
+.agent-btn {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--agent-transition);
+    font-family: inherit;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.agent-btn-primary {
+    background: var(--agent-primary);
+    color: white;
+}
+
+.agent-btn-primary:hover {
+    background: var(--agent-primary-hover);
+    transform: translateY(-1px);
+}
+
+.agent-btn-secondary {
+    background: white;
+    color: var(--agent-secondary);
+    border: 1px solid var(--agent-border);
+}
+
+.agent-btn-secondary:hover {
+    background: var(--agent-surface);
+    border-color: var(--agent-primary);
+    color: var(--agent-primary);
+}
+
+.agent-btn-ghost {
+    background: transparent;
+    color: var(--agent-text-secondary);
+    padding: 6px 10px;
+    font-size: 11px;
+}
+
+.agent-btn-ghost:hover {
+    background: rgba(0, 0, 0, 0.05);
+    color: var(--agent-text);
+}
+
+/* =============================================================================
+   MODULE B: THEATRE MODE (BLUR/HIGHLIGHT EFFECTS)
+   ============================================================================= */
+
+.agent-mode-active::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 9998;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+}
+
+.agent-blur {
+    filter: blur(4px) !important;
+    opacity: 0.3 !important;
+    pointer-events: none !important;
+    transition: all 0.4s ease-out !important;
+    position: relative;
+}
+
+.agent-spotlight {
+    position: relative !important;
+    z-index: 9999 !important;
+    box-shadow: 0 0 0 2px var(--agent-primary), 0 0 30px rgba(0, 0, 0, 0.2) !important;
+    background: white !important;
+    border-radius: 4px;
+    transition: all 0.4s ease-out !important;
+}
+
+.agent-highlight {
+    box-shadow:
+        0 0 0 3px var(--agent-primary),
+        0 0 20px rgba(66, 133, 244, 0.4),
+        0 0 40px rgba(66, 133, 244, 0.2) !important;
+    z-index: 9999 !important;
+    position: relative !important;
+    border-radius: 4px;
+    transition: all 0.4s ease-out !important;
+}
+
+.agent-highlight::before {
+    content: '✨ Focus here';
+    position: absolute;
+    top: -28px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--agent-primary);
+    color: white;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 500;
+    white-space: nowrap;
+    animation: agent-pulse 2s infinite;
+    z-index: 10000;
+}
+
+@keyframes agent-pulse {
+
+    0%,
+    100% {
+        transform: translateX(-50%) scale(1);
+    }
+
+    50% {
+        transform: translateX(-50%) scale(1.05);
+    }
+}
+
+/* =============================================================================
+   MODULE C: PROGRESSIVE DISCLOSURE (COLLAPSE/REVEAL)
+   ============================================================================= */
+
+.agent-collapsed {
+    height: 0 !important;
+    min-height: 0 !important;
+    max-height: 0 !important;
+    overflow: hidden !important;
+    opacity: 0 !important;
+    margin: 0 !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.agent-revealed {
+    animation: agent-reveal 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes agent-reveal {
+    0% {
+        opacity: 0;
+        transform: scaleY(0.8) translateY(-10px);
+    }
+
+    50% {
+        transform: scaleY(1.02) translateY(0);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scaleY(1) translateY(0);
+    }
+}
+
+/* Drop Indicator */
+.agent-drop-indicator {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.8);
+    background: linear-gradient(135deg, var(--agent-primary), #6C5CE7);
+    color: white;
+    padding: 16px 24px;
+    border-radius: 16px;
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: var(--agent-shadow-lg);
+    z-index: 1000000;
+    opacity: 0;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    pointer-events: none;
+}
+
+.agent-drop-indicator-active {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+/* =============================================================================
+   MODULE D: FLIP ANIMATION
+   ============================================================================= */
+
+.agent-flip-animate {
+    transition: transform 600ms cubic-bezier(0.2, 0, 0.2, 1) !important;
+}
+
+.agent-flip-highlight {
+    background: linear-gradient(135deg, rgba(66, 133, 244, 0.15), rgba(108, 92, 231, 0.15)) !important;
+    box-shadow: 0 0 0 2px var(--agent-primary) !important;
+    border-radius: 6px;
+}
+
+/* =============================================================================
+   MODULE E: GHOST PREVIEW CANVAS
+   ============================================================================= */
+
+.agent-ghost-canvas {
+    position: fixed !important;
+    pointer-events: none !important;
+    z-index: 999998 !important;
+    border-radius: 8px;
+    box-shadow: 0 0 30px rgba(255, 0, 0, 0.5) !important;
+    transition: opacity 0.3s ease;
+    cursor: default;
+    /* Ensure visibility */
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+.agent-ghost-canvas.agent-ghost-demo {
+    border: 3px dashed var(--agent-primary) !important;
+    pointer-events: auto !important;
+}
+
+.agent-ghost-hint {
+    position: fixed;
+    top: calc(50% + 170px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--agent-bg-dark);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    z-index: 1000000;
+    opacity: 0.8;
+}
+
+/* =============================================================================
+   MODULE F: CONTEXTUAL EXPANSION (ACCORDION)
+   ============================================================================= */
+
+.agent-expand {
+    flex-grow: 2 !important;
+    min-height: 50vh !important;
+    max-height: 60vh !important;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    overflow: auto !important;
+    border: 2px solid var(--agent-primary) !important;
+    border-radius: 8px;
+    box-shadow: 0 0 20px rgba(66, 133, 244, 0.2) !important;
+}
+
+.agent-compress {
+    flex-grow: 0 !important;
+    min-height: 10vh !important;
+    max-height: 10vh !important;
+    overflow: hidden !important;
+    opacity: 0.5;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* Agent Dialog */
+.agent-dialog {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: linear-gradient(135deg, #E8F0FE, #F3E5F5);
+    border: 1px solid var(--agent-primary);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 12px;
+    transform: translateY(-10px);
+    opacity: 0;
+    transition: all 0.3s ease-out;
+}
+
+.agent-dialog-visible {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.agent-dialog-hiding {
+    transform: translateY(-10px);
+    opacity: 0;
+}
+
+.agent-dialog-icon {
+    font-size: 24px;
+}
+
+.agent-dialog-text {
+    flex: 1;
+    font-size: 13px;
+    color: var(--agent-text);
+    font-weight: 500;
+}
+
+.agent-dialog-close {
+    background: none;
+    border: none;
+    font-size: 18px;
+    color: var(--agent-text-secondary);
+    cursor: pointer;
+    padding: 4px;
+    line-height: 1;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+}
+
+.agent-dialog-close:hover {
+    background: rgba(0, 0, 0, 0.1);
+    color: var(--agent-text);
+}
+
+/* =============================================================================
+   MODULE G: DOM AUTOFILL (TEXT PREDICTION)
+   ============================================================================= */
+
+.agent-autofill-wrapper {
+    position: relative;
+    margin: 20px;
+    padding: 0;
+}
+
+.agent-interpretation-box {
+    width: 100%;
+    min-height: 120px;
+    max-height: 300px;
+    padding: 12px 16px;
+    font-family: 'Google Sans', system-ui, -apple-system, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--agent-text);
+    background: white;
+    border: 2px solid var(--agent-border);
+    border-radius: var(--agent-radius-sm);
+    resize: vertical;
+    transition: border-color var(--agent-transition);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.agent-interpretation-box:focus {
+    outline: none;
+    border-color: var(--agent-primary);
+    box-shadow: 0 0 0 3px rgba(66, 133, 244, 0.1);
+}
+
+.agent-interpretation-box::placeholder {
+    color: var(--agent-text-secondary);
+    opacity: 0.6;
+}
+
+/* Ghost Overlay for Suggestions */
+.agent-ghost-text {
+    position: absolute;
+    top: 12px;
+    left: 16px;
+    right: 16px;
+    font-family: 'Google Sans', system-ui, -apple-system, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #9e9e9e;
+    pointer-events: none;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    user-select: none;
+}
+
+.agent-ghost-text-visible {
+    opacity: 1;
+}
+
+/* Tab hint badge */
+.agent-interpretation-box:focus+.agent-ghost-text-visible::after {
+    content: '↹ Tab to accept';
+    position: absolute;
+    right: -120px;
+    top: 0;
+    background: var(--agent-primary);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 500;
+    animation: agent-tab-hint 1.5s ease-in-out infinite;
+}
+
+@keyframes agent-tab-hint {
+
+    0%,
+    100% {
+        opacity: 0.7;
+        transform: translateY(0);
+    }
+
+    50% {
+        opacity: 1;
+        transform: translateY(-2px);
+    }
+}
+
+/* Per-Chart Autofill Wrapper */
+.agent-chart-autofill {
+    position: relative;
+    margin: 16px 0;
+    padding: 12px;
+    background: linear-gradient(135deg, #F8F9FA, #E8F0FE);
+    border: 2px dashed var(--agent-border);
+    border-radius: var(--agent-radius-sm);
+}
+
+/* Button row */
+.agent-autofill-buttons {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+/* AI Analyze button */
+.agent-analyze-btn {
+    flex: 1;
+    padding: 8px 12px;
+    background: linear-gradient(135deg, #4285F4, #6C5CE7);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.agent-analyze-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(66, 133, 244, 0.3);
+}
+
+.agent-analyze-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Save button (reused from before but adjusted) */
+.agent-save-btn {
+    flex: 1;
+    padding: 8px 12px;
+    background: var(--agent-success);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.agent-save-btn:hover {
+    background: #2d8e41;
+    transform: translateY(-1px);
+}
+
+/* Settings Modal */
+.agent-settings-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000000;
+    animation: agent-modal-fade-in 0.2s ease;
+}
+
+@keyframes agent-modal-fade-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.agent-settings-content {
+    background: white;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    max-width: 450px;
+    width: 90%;
+    animation: agent-modal-slide-up 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes agent-modal-slide-up {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.agent-settings-content h3 {
+    margin: 0 0 12px 0;
+    font-size: 18px;
+    color: var(--agent-text);
+}
+
+/* =============================================================================
+   DEBUG STYLES
+   ============================================================================= */
+
+.agent-debug-label {
+    position: absolute;
+    top: 0;
+    left: 0;
+    color: white;
+    padding: 2px 6px;
+    font-size: 10px;
+    font-weight: 600;
+    border-radius: 0 0 4px 0;
+    z-index: 999999;
+    pointer-events: none;
+    font-family: 'SF Mono', 'Consolas', monospace;
+}
+
+/* =============================================================================
+   TOAST NOTIFICATIONS
+   ============================================================================= */
+
+.agent-toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--agent-bg-dark);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 500;
+    box-shadow: var(--agent-shadow-lg);
+    z-index: 1000001;
+    opacity: 0;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    pointer-events: none;
+}
+
+.agent-toast-visible {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* =============================================================================
+   RESPONSIVE ADJUSTMENTS
+   ============================================================================= */
+
+@media (max-width: 768px) {
+    .agent-control-panel {
+        width: 260px;
+        right: 10px;
+        top: 80px;
+    }
+}
+
+@media (max-height: 700px) {
+    .agent-panel-content {
+        max-height: 60vh;
+    }
+}
+
+/* =============================================================================
+   DARK MODE SUPPORT (if Voyager implements dark mode)
+   ============================================================================= */
+
+@media (prefers-color-scheme: dark) {
+    .agent-control-panel {
+        background: var(--agent-bg-dark);
+        color: #E8EAED;
+        border-color: #3C4043;
+    }
+
+    .agent-section {
+        background: #292A2D;
+    }
+
+    .agent-section-title {
+        color: #E8EAED;
+    }
+
+    .agent-section-desc {
+        color: #9AA0A6;
+    }
+
+    .agent-btn-secondary {
+        background: #3C4043;
+        color: #E8EAED;
+        border-color: #5F6368;
+    }
+
+    .agent-btn-secondary:hover {
+        background: #4A4D51;
+    }
+
+    .agent-dialog {
+        background: linear-gradient(135deg, #1A237E, #311B92);
+        border-color: var(--agent-primary);
+    }
+
+    .agent-dialog-text {
+        color: #E8EAED;
+    }
+}
+
+/* =============================================================================
+   PRINT STYLES (hide control panel when printing)
+   ============================================================================= */
+
+@media print {
+
+    .agent-control-panel,
+    .agent-toast,
+    .agent-drop-indicator,
+    .agent-ghost-canvas,
+    .agent-ghost-hint,
+    .agent-debug-label,
+    .agent-dialog {
+        display: none !important;
+    }
+
+    .agent-blur,
+    .agent-highlight,
+    .agent-collapsed,
+    .agent-expand,
+    .agent-compress {
+        all: unset !important;
+    }
+}
