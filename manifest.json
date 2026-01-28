@@ -20,6 +20,15 @@
                 "*://*/*"
             ],
             "js": [
+                "modules/core/state.js",
+                "modules/core/dom-utils.js",
+                "modules/core/ui-components.js",
+                "modules/mutate/field-reorder.js",
+                "modules/mutate/field-tooltips.js",
+                "modules/overlay/ghost-preview.js",
+                "modules/overlay/theatre-mode.js",
+                "modules/insertion/autofill.js",
+                "modules/insertion/chart-assist.js",
                 "content.js"
             ],
             "css": [
